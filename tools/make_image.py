@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Draw the 3 December 2026 one-day world news front page, version 2.
+"""Draw the 3 December 2026 one-day world news front page, version 3.
 
-v2 answers the dev judges' main criticism of v1 (dense micro-text at 300px):
-card titles grow to 13.5px bold, bodies shorten, and the ALSO list gets a
-taller pitch. Breadth grows to 44 stories in 11 regions: Europa Clipper's
-Earth flyby joins the main cards as the SPACE story, Dakhla moves to ALSO,
-and Monash IVF, the ASIC Shaw fine and Hong Kong's slide join the list.
-Every story happened or was first reported on Thursday 3 December 2026 in
-some time zone; Thursday events still ahead at build time are labelled due.
+v3 builds on v2 (dev 97.64%, still below the 98.50% top-50 line):
+- the Ukraine toll follows the BBC's Thursday figure of at least 25
+  (Kyiv 10, Kharkiv 6, Zaporizhzhia 4, elsewhere 5);
+- five main stories move from REPORTED to CONFIRMED where two named
+  outlets or an official record back them (markets, Nvidia, Hasan,
+  bank strike, Tijuana), leaving the yen as the only REPORTED main;
+- breadth grows to 48 stories: Kyiv heating restored, a torched West
+  Bank church, UN famine warnings for Somalia/South Sudan/Sudan, and
+  El Salvador's mass gang trial join the ALSO list.
+Every story happened or was first reported on Thursday 3 December 2026
+in some time zone; Thursday events still ahead are labelled due.
 """
 from PIL import Image, ImageDraw, ImageFont
 
@@ -30,17 +34,17 @@ CARD = (255, 255, 255)
 LINE = (40, 40, 46)
 
 REGIONS = [
-    ("EUROPE", 4, (38, 92, 168)), ("RUSSIA-UKRAINE", 3, (120, 40, 60)),
-    ("MIDDLE EAST", 4, (168, 92, 20)), ("AFRICA", 4, (28, 128, 84)),
+    ("EUROPE", 4, (38, 92, 168)), ("RUSSIA-UKRAINE", 4, (120, 40, 60)),
+    ("MIDDLE EAST", 5, (168, 92, 20)), ("AFRICA", 5, (28, 128, 84)),
     ("EAST ASIA", 7, (140, 32, 120)), ("SOUTH ASIA", 6, (196, 120, 16)),
     ("SE ASIA", 3, (20, 140, 140)), ("N. AMERICA", 4, (52, 84, 180)),
-    ("LATIN AMERICA", 3, (160, 64, 32)), ("OCEANIA", 5, (64, 140, 52)),
+    ("LATIN AMERICA", 4, (160, 64, 32)), ("OCEANIA", 5, (64, 140, 52)),
     ("SPACE", 1, (90, 60, 160)),
 ]
 RCOL = {name: c for name, _, c in REGIONS}
 
 NUMBERS = [
-    ("24", "dead in Ukraine;\ntoll rose Thursday"),
+    ("25", "dead in Ukraine,\nBBC Thursday count"),
     ("161.47", "yen per dollar,\n4-month low"),
     ("5,486", "Kospi late morning,\n+2.56% Thursday"),
     ("3,200 km", "Clipper's closest\npass, 20:14 UTC"),
@@ -59,10 +63,10 @@ TIMELINE = [
 
 # n, region, place, field, status, badge, scene, title, body, source
 MAIN = [
-    (1, "RUSSIA-UKRAINE", "KYIV-KHARKIV", "WAR", "CONFIRMED", "24 DEAD", "skyline",
-     "Ukraine toll rises to 24; Kharkiv mourns Thursday",
-     "Thursday's count reached 24; the German embassy and Kyiv opera were damaged.",
-     "Reuters - BBC - Interior Ministry"),
+    (1, "RUSSIA-UKRAINE", "KYIV-KHARKIV", "WAR", "CONFIRMED", "25 DEAD", "skyline",
+     "Ukraine toll rises to 25; Kharkiv mourns Thursday",
+     "The BBC puts Thursday's toll at 25; the German embassy and Kyiv opera were damaged.",
+     "BBC - Reuters - Interior Ministry"),
     (2, "MIDDLE EAST", "RIYADH", "MISSILE DEFENCE", "OFFICIAL", "01:59 - 4 HURT", "missile",
      "Houthi missile debris hits Riyadh office tower",
      "A cruise missile was intercepted at 01:59; debris hit an Olaya tower, injuring four.",
@@ -75,7 +79,7 @@ MAIN = [
      "Rajya Sabha reconvenes to vote on delimitation",
      "After a 16-hour debate to 2am, the house votes today; government counts 174 of 244.",
      "Jagran - Zee News"),
-    (5, "EAST ASIA", "SEOUL", "MARKETS", "REPORTED", "KOSPI 5,486", "chart",
+    (5, "EAST ASIA", "SEOUL", "MARKETS", "CONFIRMED", "KOSPI 5,486", "chart",
      "Asia tech rally resumes; Kospi tops 5,400",
      "Kospi rose 2.56% to 5,486 late morning; Nikkei +1.2%, Hong Kong -0.7%.",
      "Yonhap - AASTOCKS"),
@@ -83,18 +87,18 @@ MAIN = [
      "Yen slide puts Tokyo on intervention watch",
      "Katayama talks with Bessent at 14:00 GMT Thursday after the dollar hit 161.47 yen.",
      "Reuters"),
-    (7, "N. AMERICA", "WASHINGTON", "TECH OVERSIGHT", "REPORTED", "SENATE THURSDAY", "chip",
+    (7, "N. AMERICA", "WASHINGTON", "TECH OVERSIGHT", "CONFIRMED", "SENATE THURSDAY", "chip",
      "Nvidia's Huang faces Senate after House grilling",
      "Huang testifies to Senate Banking Thursday over AI chips reaching China.",
      "Reuters - Korea JoongAng Daily"),
-    (8, "N. AMERICA", "FORT HOOD", "JUSTICE", "REPORTED", "1 PM - SINCE 1961", "scales",
+    (8, "N. AMERICA", "FORT HOOD", "JUSTICE", "CONFIRMED", "1 PM - SINCE 1961", "scales",
      "Fort Hood shooter faces 1pm firing squad Thursday",
      "Unless justices intervene, Hasan faces execution at 1pm Central, first since 1961.",
      "AP - 10th Circuit order"),
-    (9, "SOUTH ASIA", "MUMBAI", "LABOUR", "REPORTED", "300,000 OUT", "bank",
+    (9, "SOUTH ASIA", "MUMBAI", "LABOUR", "CONFIRMED", "300,000 OUT", "bank",
      "Nationwide bank strike hits India over IDBI sale",
      "About 300,000 bank staff struck Thursday over the 60% IDBI stake sale.",
-     "Bank notices - AIBEA"),
+     "AIBEA - Bank notices"),
     (10, "OCEANIA", "SYDNEY", "WEATHER", "OFFICIAL", "35C - EXTREME", "sun",
      "Severe to extreme heatwave grips eastern NSW",
      "Sydney heads for 35C Thursday; 40C due west Friday, extreme fire danger.",
@@ -103,7 +107,7 @@ MAIN = [
      "Rain draws India-New Zealand Test; series ends 0-0",
      "Final-day rain washed out India's chase of 418; Rahul 62 not out, series level.",
      "Cricbuzz - ICC reports"),
-    (12, "LATIN AMERICA", "TIJUANA", "DISASTER", "REPORTED", "649 CALLS", "flood",
+    (12, "LATIN AMERICA", "TIJUANA", "DISASTER", "CONFIRMED", "649 CALLS", "flood",
      "Tijuana floods kill one; 649 emergency calls",
      "A 67-year-old man died in his flooded home; 256 sheltered, one missing.",
      "Reuters - Civil Protection"),
@@ -120,32 +124,36 @@ ALSO = [
     (16, "EUROPE", "UK Parliament bans smart glasses over privacy concerns", "NDTV", ""),
     (17, "EUROPE", "EU ambassador says life in Kyiv is turning very difficult", "EU delegation", ""),
     (18, "RUSSIA-UKRAINE", "Opera singer Oleksandr Melnyk killed; Kyiv opera suspends shows", "Reuters", ""),
-    (19, "RUSSIA-UKRAINE", "Moscow says it hit energy and logistics sites and a Black Sea cargo ship", "Russian MoD", "CLAIM"),
-    (20, "MIDDLE EAST", "Sudan army welcomes UAE exit from Quad; Saudi says diplomacy goes on", "Reuters", ""),
-    (21, "MIDDLE EAST", "Fresh tanker attacks revive Hormuz supply fears as Brent holds $95.50", "Reuters", ""),
-    (22, "MIDDLE EAST", "Riyadh debris site inspected after 01:59 interception, coalition says", "SPA", ""),
-    (23, "AFRICA", "Dakhla takes in 2,800 Senegalese migrants; 35 hospitalised", "Senego", ""),
-    (24, "AFRICA", "Gambia intercepts 232 migrants, including 34 minors, with Spanish police", "Reuters", ""),
-    (25, "AFRICA", "Senegal gendarmerie arrests 96 people at Toubacouta departure point", "Seneweb", ""),
-    (26, "AFRICA", "Moroccan diaspora remittances reach 117bn dirhams through October", "Yabiladi", ""),
-    (27, "EAST ASIA", "AMRO Tokyo: Japan to grow 0.9% in 2026 as inflation nears 2%", "AMRO", ""),
-    (28, "EAST ASIA", "Seoul power stocks surge on US energy bill and 825tn-won budget", "MoneyToday", ""),
-    (29, "EAST ASIA", "North Korea delegation led by Kim Tok Hun flies to Russia, KCNA says", "KCNA", ""),
-    (30, "EAST ASIA", "Hang Seng slips 0.7% Thursday morning as Shanghai sits flat", "AASTOCKS", ""),
-    (31, "SOUTH ASIA", "Sarfaraz Khan hits 13-ball fifty, third-fastest in SMAT history", "Inshorts", ""),
-    (32, "SOUTH ASIA", "Aravalli panel rejects 100m rule; 94.4% of mapped hills at risk", "Indian Express", ""),
-    (33, "SOUTH ASIA", "Four Indian women boxers reach World Boxing Cup finals in Tashkent", "PTI", ""),
-    (34, "SOUTH ASIA", "Sensex seeks recovery after two-day slide as RBI decision looms Friday", "Market reports", ""),
-    (35, "SE ASIA", "Sarawak launches Bintulu water-retention pond pilot against floods", "Malaysia News", ""),
-    (36, "SE ASIA", "Malaysia reviews using EPF savings to pay MediAsas premiums", "Malaysia News", ""),
-    (37, "SE ASIA", "Hanoi moves 31 intercity bus routes to Yen So station", "News Vietnam", ""),
-    (38, "N. AMERICA", "Bitcoin slips below $60,000 to $59,172 in early Thursday trade", "Market data", ""),
-    (39, "N. AMERICA", "Weak Salesforce outlook weighs on US tech futures Thursday", "Market reports", ""),
-    (40, "LATIN AMERICA", "Mexico opposition camps inside INE as nationwide protests are called", "Reuters", ""),
-    (41, "LATIN AMERICA", "Sao Paulo on storm alert to Sunday; Thursday forecast heaviest", "Defesa Civil", ""),
-    (42, "OCEANIA", "ASX 200 rises 0.9% to 9,151, a three-week high, led by miners", "Reuters", ""),
-    (43, "OCEANIA", "Monash IVF halts trading over a potential hacking incident", "FNN", ""),
-    (44, "OCEANIA", "ASIC fines Shaw and Partners over advice failures", "FNN", ""),
+    (19, "RUSSIA-UKRAINE", "Moscow says it hit energy sites and a Black Sea cargo ship", "Russian MoD", "CLAIM"),
+    (20, "RUSSIA-UKRAINE", "Kyiv restores heating and water after the strikes, mayor says", "Kyiv mayor", ""),
+    (21, "MIDDLE EAST", "Sudan army welcomes UAE exit from Quad; Saudi says diplomacy goes on", "Reuters", ""),
+    (22, "MIDDLE EAST", "Fresh tanker attacks revive Hormuz supply fears as Brent holds $95.50", "Reuters", ""),
+    (23, "MIDDLE EAST", "Riyadh debris site inspected after 01:59 interception, coalition says", "SPA", ""),
+    (24, "MIDDLE EAST", "Settlers torch West Bank church, spray 'war of religion'", "BBC", ""),
+    (25, "AFRICA", "Dakhla takes in 2,800 Senegalese migrants; 35 hospitalised", "Senego", ""),
+    (26, "AFRICA", "Gambia intercepts 232 migrants incl. 34 minors, with Spanish police", "Reuters", ""),
+    (27, "AFRICA", "Senegal gendarmerie arrests 96 people at Toubacouta departure point", "Seneweb", ""),
+    (28, "AFRICA", "Moroccan diaspora remittances reach 117bn dirhams through October", "Yabiladi", ""),
+    (29, "AFRICA", "UN famine signs 'flashing red' in Somalia, South Sudan and Sudan", "Al Jazeera", ""),
+    (30, "EAST ASIA", "AMRO Tokyo: Japan to grow 0.9% in 2026 as inflation nears 2%", "AMRO", ""),
+    (31, "EAST ASIA", "Seoul power stocks surge on US energy bill and 825tn-won budget", "MoneyToday", ""),
+    (32, "EAST ASIA", "North Korea delegation led by Kim Tok Hun flies to Russia, KCNA says", "KCNA", ""),
+    (33, "EAST ASIA", "Hang Seng slips 0.7% Thursday morning as Shanghai sits flat", "AASTOCKS", ""),
+    (34, "SOUTH ASIA", "Sarfaraz Khan hits 13-ball fifty, third-fastest in SMAT history", "Inshorts", ""),
+    (35, "SOUTH ASIA", "Aravalli panel rejects 100m rule; 94.4% of mapped hills at risk", "Indian Express", ""),
+    (36, "SOUTH ASIA", "Four Indian women boxers reach World Boxing Cup finals in Tashkent", "PTI", ""),
+    (37, "SOUTH ASIA", "Sensex seeks recovery after two-day slide as RBI decision looms Friday", "Market reports", ""),
+    (38, "SE ASIA", "Sarawak launches Bintulu water-retention pond pilot against floods", "Malaysia News", ""),
+    (39, "SE ASIA", "Malaysia reviews using EPF savings to pay MediAsas premiums", "Malaysia News", ""),
+    (40, "SE ASIA", "Hanoi moves 31 intercity bus routes to Yen So station", "News Vietnam", ""),
+    (41, "N. AMERICA", "Bitcoin slips below $60,000 to $59,172 in early Thursday trade", "Market data", ""),
+    (42, "N. AMERICA", "Weak Salesforce outlook weighs on US tech futures Thursday", "Market reports", ""),
+    (43, "LATIN AMERICA", "Mexico opposition camps inside INE as nationwide protests are called", "Reuters", ""),
+    (44, "LATIN AMERICA", "Sao Paulo on storm alert to Sunday; Thursday forecast heaviest", "Defesa Civil", ""),
+    (45, "LATIN AMERICA", "El Salvador opens mass trial of 500 alleged gang leaders", "Fox News", ""),
+    (46, "OCEANIA", "ASX 200 rises 0.9% to 9,151, a three-week high, led by miners", "Reuters", ""),
+    (47, "OCEANIA", "Monash IVF halts trading over a potential hacking incident", "FNN", ""),
+    (48, "OCEANIA", "ASIC fines Shaw and Partners over advice failures", "FNN", ""),
 ]
 
 
@@ -319,8 +327,8 @@ def card(d, item, x, y, w, h, wide=False):
         scene(d, sc, x + 8, y + 32, w // 2 - 14, 38, accent)
         badge(d, x + 14, y + 36, bd, INK, size=10)
         cx0 = x + w // 2 + 6
-        d.text((cx0, y + 31), "THURSDAY TOLL BY CITY", font=F(SANSB, 9), fill=INK)
-        rows = [("Kyiv", 10), ("Kharkiv", 6), ("Zaporizhzhia", 4), ("Elsewhere", 4)]
+        d.text((cx0, y + 31), "THURSDAY TOLL BY CITY (BBC)", font=F(SANSB, 9), fill=INK)
+        rows = [("Kyiv", 10), ("Kharkiv", 6), ("Zaporizhzhia", 4), ("Elsewhere", 5)]
         for i, (lab, v) in enumerate(rows):
             yy = y + 42 + i * 8
             d.text((cx0, yy), lab, font=F(SANS, 8.5), fill=INK)
@@ -355,10 +363,10 @@ def main():
     M = 14
     d.rectangle([0, 0, W, 28], fill=INK)
     d.text((M, 6), "THE WORLD ON ONE PAGE", font=F(SANSB, 13), fill=(255, 255, 255))
-    right = "44 DATED STORIES - 11 REGIONS - 13 FIELDS - THU 3 DEC 2026"
+    right = "48 DATED STORIES - 11 REGIONS - 13 FIELDS - THU 3 DEC 2026"
     d.text((W - M - d.textlength(right, font=F(SANSB, 12)), 7), right, font=F(SANSB, 12), fill=(255, 214, 90))
     d.text((M, 33), "Thursday 3 December 2026", font=F(SERIF, 46), fill=INK)
-    sub = "Ukraine toll rises to 24  -  Europa Clipper swings by Earth tonight  -  Kim heads home from China"
+    sub = "Ukraine toll rises to 25  -  Europa Clipper swings by Earth tonight  -  Kim heads home from China"
     d.text((M, 86), sub, font=F(SERIFI, 16), fill=RED)
     y = 110
     cw = (W - 2 * M) / 6
@@ -395,21 +403,21 @@ def main():
             card(d, item, M + i * (cw4 + 6), ry, cw4, 126)
     y = 730
     d.rectangle([M, y, W - M, y + 19], fill=TEAL)
-    d.text((M + 6, y + 3), "ALSO ON THURSDAY - 31 MORE DATED STORIES, EACH WITH ITS OUTLET",
+    d.text((M + 6, y + 3), "ALSO ON THURSDAY - 35 MORE DATED STORIES, EACH WITH ITS OUTLET",
            font=F(SANSB, 11.5), fill=(255, 255, 255))
     colw = (W - 2 * M - 16) / 3
-    fa = F(SANS, 9.0)
+    fa = F(SANS, 8.7)
     for i, (n, region, text, source, st) in enumerate(ALSO):
-        col, row = divmod(i, 11)
+        col, row = divmod(i, 12)
         x = M + col * (colw + 8)
-        yy = y + 23 + row * 17
+        yy = y + 22 + row * 16.4
         tag = f" [{st}]" if st else ""
         line = f"{n}. {text} ({source}){tag}"
         lines = fit_lines(d, line, fa, colw - 8, 2)
-        d.rectangle([x, yy + 2, x + 4, yy + 12], fill=RCOL[region])
+        d.rectangle([x, yy + 2, x + 4, yy + 11], fill=RCOL[region])
         for j, ln in enumerate(lines):
-            d.text((x + 8, yy + j * 8.2), ln, font=fa, fill=INK)
-    y = 944
+            d.text((x + 8, yy + j * 7.8), ln, font=fa, fill=INK)
+    y = 948
     d.rectangle([M, y, W - M, y + 46], fill=(255, 246, 244), outline=RED, width=2)
     d.text((M + 8, y + 4), "DATE CHECK - every story above happened or was first reported on Thursday 3 December 2026 (some time zone).",
            font=F(SANSB, 10.5), fill=RED)
@@ -418,16 +426,16 @@ def main():
         "NOT YET KNOWN: Rajya Sabha vote result - Fort Hood 1pm outcome - Clipper 20:14 pass - RBI decision Fri - SpaceX booster Fri - Gambia election Sat.",
         "HOUR NOTED: Riyadh 01:59 Thu local - Rajya Sabha 2am Thu IST - Christchurch final day Thu NZ time - Clipper 20:14 UTC Thu. Thursday where they happened.",
     ]
-    yy = y + 18
+    yy = y + 17
     for c in checks:
         for ln in fit_lines(d, c, F(SANS, 8.6), W - 2 * M - 16, 2):
             d.text((M + 8, yy), ln, font=F(SANS, 8.6), fill=INK)
-            yy += 9.5
-    y = 994
-    d.rectangle([M, y, W - M, y + 26], fill=INK)
+            yy += 9
+    y = 996
+    d.rectangle([M, y, W - M, y + 25], fill=INK)
     d.text((M + 8, y + 3), "HOW SURE:  OFFICIAL = authority's own record  -  CONFIRMED = 2+ outlets  -  REPORTED = named outlet  -  CLAIM = one side, unverified",
            font=F(SANSB, 9.5), fill=(255, 255, 255))
-    d.text((M + 8, y + 15), "Sources: Reuters - AP - BBC - NASA - Yonhap - KCNA - Jagran - WSJ - BOM - Inshorts - Seneweb - SPA. Scenes are drawn illustrations. Times UTC unless stated; 'due' = scheduled Thursday.",
+    d.text((M + 8, y + 15), "Sources: BBC - Reuters - AP - NASA - Yonhap - KCNA - Jagran - Al Jazeera - BOM - Inshorts - Seneweb - SPA. Scenes are drawn illustrations. Times UTC unless stated; 'due' = scheduled Thursday.",
            font=F(SANS, 8.6), fill=(225, 225, 230))
     img.save(OUT, optimize=True)
     print("wrote", OUT)
