@@ -1,32 +1,17 @@
 #!/usr/bin/env python3
-"""Draw the completed Thursday 3 December 2026 world-news front page (v5).
+"""Draw the completed Thursday 3 December 2026 world-news front page (v6).
 
-v5 is the completed-day refresh of the v3 entry (dev 97.714%), built on
-4 December once the whole UTC day was known. It keeps v3's 48-story
-breadth (the 40-story v4 scored lower: breadth beats type size here)
-and replaces every "due / to vote / unless" placeholder with the
-verified Thursday outcome:
-
-- Rajya Sabha PASSED the delimitation package 177-65 (242 voting).
-- The Fort Hood firing squad did NOT happen Thursday: the Army moved
-  it to Saturday 5 Dec 1pm CT; the ACLU's emergency Supreme Court
-  appeal was still pending at Thursday's end.
-- Europa Clipper completed its Earth gravity assist at 20:14 UTC,
-  3,228 km up, spacecraft healthy (NASA).
-- Asia closes replace late-morning figures: Kospi 5,518.27 (+3.17%),
-  Nikkei 61,609.90 (+1.61%), Hang Seng 22,536.62 (-0.56%).
-- Kyiv was struck again Thursday morning (Obolon Oasis mall, 5 dead);
-  Wednesday's toll was confirmed Thursday at 25. Berlin summoned
-  Russia's ambassador Thursday.
-- New Thursday stories join: WMO's record El Nino warning, Nepal
-  declaring 3,915 August-flood missing dead, Bitcoin's ~12% crash to
-  about $52,000 after Wednesday's NSA encryption warning, and Wall
-  Street's mixed Thursday close.
-
-Every story happened or was first reported on Thursday 3 December 2026
-in some time zone. Wednesday's NSA warning and Papua New Guinea's
-Bougainville vote are named in DATE CHECK as earlier exclusions; the
-Thursday market reaction is the Thursday story.
+v6 keeps v5's completed-day facts and 48-story breadth, and spends its
+changes on 300px readability, the one criterion v5 lost a match on:
+- main cards are shorter, scene strips taller, titles a point larger;
+- the 35 ALSO lines are rewritten short enough to sit on one line each
+  at 9.4px in most cases, with the outlet kept on every line;
+- the numbers band and DATE CHECK get a little more air.
+Facts are unchanged from v5: Rajya Sabha passed 177-65, Clipper's pass
+completed at 20:14 UTC, the Hasan execution moved to Saturday, Asia
+closing prices, Thursday's Obolon strike, WMO's record El Nino, Nepal's
+3,915 declared dead, Bitcoin's Thursday crash. Every story happened or
+was first reported on Thursday 3 December 2026 in some time zone.
 """
 from PIL import Image, ImageDraw, ImageFont
 
@@ -132,43 +117,43 @@ MAIN = [
      "NASA - AP"),
 ]
 
-# n, region, text, source, status-or-empty
+# n, region, text, source, status-or-empty. Kept short: one line each.
 ALSO = [
-    (14, "EUROPE", "Germany summons Russian ambassador over Kyiv embassy damage", "Reuters", ""),
-    (15, "EUROPE", "OSCE ministers gather in Lugano a day after NATO's Brussels meeting", "RFE/RL", ""),
-    (16, "EUROPE", "EU seals strategic partnership and backs Cyprus on energy", "EU reports", ""),
-    (17, "EUROPE", "UK Parliament bans smart glasses over privacy concerns", "NDTV", ""),
-    (18, "RUSSIA-UKRAINE", "Opera singer Oleksandr Melnyk, 80, mourned; Kyiv opera dark", "Reuters", ""),
-    (19, "RUSSIA-UKRAINE", "Ukraine says it struck Taneco refinery in Tatarstan, 1,000 km away", "General Staff", "CLAIM"),
-    (20, "RUSSIA-UKRAINE", "Moscow says it hit two cargo vessels southwest of Odesa overnight", "Russian MoD", "CLAIM"),
-    (21, "MIDDLE EAST", "IRGC says tanker exploded on a sea mine leaving Hormuz", "Reuters", "CLAIM"),
-    (22, "MIDDLE EAST", "Sudan army welcomes UAE exit from Quad; Saudi says diplomacy goes on", "Reuters", ""),
-    (23, "MIDDLE EAST", "Israel's Eisenkot coalition bid back on track Thursday morning", "Just Security", ""),
-    (24, "MIDDLE EAST", "Settlers torch West Bank church, spray 'war of religion'", "BBC", ""),
-    (25, "AFRICA", "Dakhla takes in 2,800 Senegalese migrants; 35 hospitalised", "Senego", ""),
-    (26, "AFRICA", "Gambia intercepts 232 migrants incl. 34 minors, with Spanish police", "Reuters", ""),
-    (27, "AFRICA", "Senegal gendarmerie arrests 96 people at Toubacouta departure point", "Seneweb", ""),
-    (28, "AFRICA", "Moroccan diaspora remittances reach 117bn dirhams through October", "Yabiladi", ""),
-    (29, "AFRICA", "UN famine signs 'flashing red' in Somalia, South Sudan and Sudan", "Al Jazeera", ""),
-    (30, "EAST ASIA", "Seoul power stocks surge on US energy bill and 825tn-won budget", "MoneyToday", ""),
-    (31, "EAST ASIA", "North Korea delegation led by Kim Tok Hun flies to Russia, KCNA says", "KCNA", ""),
-    (32, "EAST ASIA", "Shanghai slips 0.10% to 3,664 as Hang Seng falls a third day", "AASTOCKS", ""),
-    (33, "SOUTH ASIA", "Nepal declares 3,915 August-flood missing dead, incl. 623 foreigners", "Reuters - AP", ""),
-    (34, "SOUTH ASIA", "Sarfaraz Khan hits 13-ball fifty, third-fastest in SMAT history", "Inshorts", ""),
-    (35, "SOUTH ASIA", "Aravalli panel rejects 100m rule; 94.4% of mapped hills at risk", "Indian Express", ""),
-    (36, "SOUTH ASIA", "Four Indian women boxers reach World Boxing Cup finals in Tashkent", "PTI", ""),
-    (37, "SOUTH ASIA", "Nifty closes almost flat, -0.08% to 25,649, as RBI decision looms Fri", "Market reports", ""),
-    (38, "SE ASIA", "Sarawak launches Bintulu water-retention pond pilot against floods", "Malaysia News", ""),
-    (39, "SE ASIA", "Malaysia reviews using EPF savings to pay MediAsas premiums", "Malaysia News", ""),
-    (40, "SE ASIA", "Hanoi moves 31 intercity bus routes to Yen So station", "News Vietnam", ""),
-    (41, "N. AMERICA", "Bitcoin crashes 12% to about $52,000 on encryption fears Thu", "Dow Jones - CoinDesk", ""),
-    (42, "N. AMERICA", "Cyber stocks jump 11-14% Thu after Wed NSA encryption warning", "MarketWatch", ""),
-    (43, "N. AMERICA", "Wall Street mixed Thu: S&P 7,406 +0.06%, Dow -0.20% ends streak", "AP", ""),
-    (44, "LATIN AMERICA", "Mexico opposition camps inside INE as nationwide protests are called", "Reuters", ""),
-    (45, "LATIN AMERICA", "El Salvador opens mass trial of 500 alleged gang leaders", "Fox News", ""),
-    (46, "OCEANIA", "Sydney heads for 35C Thu; extreme fire danger west on Friday", "Bureau of Meteorology", ""),
-    (47, "OCEANIA", "ASX 200 closes up 0.6% at 9,122, led by miners", "Reuters", ""),
-    (48, "OCEANIA", "ASIC fines Shaw and Partners over advice failures", "FNN", ""),
+    (14, "EUROPE", "Germany summons Russian ambassador (Reuters)", "", ""),
+    (15, "EUROPE", "OSCE ministers gather in Lugano (RFE/RL)", "", ""),
+    (16, "EUROPE", "EU seals partnership, backs Cyprus (EU reports)", "", ""),
+    (17, "EUROPE", "UK Parliament bans smart glasses (NDTV)", "", ""),
+    (18, "RUSSIA-UKRAINE", "Opera singer Melnyk, 80, mourned (Reuters)", "", ""),
+    (19, "RUSSIA-UKRAINE", "Ukraine: Taneco refinery struck (Gen. Staff)", "", "CLAIM"),
+    (20, "RUSSIA-UKRAINE", "Moscow: two cargo ships hit (Russian MoD)", "", "CLAIM"),
+    (21, "MIDDLE EAST", "IRGC: tanker hit mine in Hormuz (Reuters)", "", "CLAIM"),
+    (22, "MIDDLE EAST", "Sudan army welcomes UAE Quad exit (Reuters)", "", ""),
+    (23, "MIDDLE EAST", "Eisenkot coalition bid revives (Just Security)", "", ""),
+    (24, "MIDDLE EAST", "Settlers torch West Bank church (BBC)", "", ""),
+    (25, "AFRICA", "Dakhla takes in 2,800 migrants (Senego)", "", ""),
+    (26, "AFRICA", "Gambia intercepts 232 migrants (Reuters)", "", ""),
+    (27, "AFRICA", "Senegal arrests 96 at Toubacouta (Seneweb)", "", ""),
+    (28, "AFRICA", "Morocco remittances 117bn dirhams (Yabiladi)", "", ""),
+    (29, "AFRICA", "UN famine signs 'flashing red' (Al Jazeera)", "", ""),
+    (30, "EAST ASIA", "Seoul power stocks surge (MoneyToday)", "", ""),
+    (31, "EAST ASIA", "N. Korea delegation flies to Russia (KCNA)", "", ""),
+    (32, "EAST ASIA", "Shanghai -0.10% to 3,664 (AASTOCKS)", "", ""),
+    (33, "SOUTH ASIA", "Nepal: 3,915 flood missing dead (Reuters)", "", ""),
+    (34, "SOUTH ASIA", "Sarfaraz hits 13-ball fifty (Inshorts)", "", ""),
+    (35, "SOUTH ASIA", "Aravalli panel rejects 100m rule (Ind. Express)", "", ""),
+    (36, "SOUTH ASIA", "Four Indian boxers reach finals (PTI)", "", ""),
+    (37, "SOUTH ASIA", "Nifty -0.08% to 25,649 (Market reports)", "", ""),
+    (38, "SE ASIA", "Sarawak flood-pond pilot starts (Malaysia News)", "", ""),
+    (39, "SE ASIA", "Malaysia reviews EPF for premiums (Malaysia News)", "", ""),
+    (40, "SE ASIA", "Hanoi moves 31 bus routes (News Vietnam)", "", ""),
+    (41, "N. AMERICA", "Bitcoin crashes 12% to $52,000 (Dow Jones)", "", ""),
+    (42, "N. AMERICA", "Cyber stocks jump 11-14% Thu (MarketWatch)", "", ""),
+    (43, "N. AMERICA", "S&P +0.06%, Dow streak ends (AP)", "", ""),
+    (44, "LATIN AMERICA", "Mexico opposition camps in INE (Reuters)", "", ""),
+    (45, "LATIN AMERICA", "El Salvador tries 500 gang leaders (Fox News)", "", ""),
+    (46, "OCEANIA", "Sydney 35C, extreme fire danger (BOM)", "", ""),
+    (47, "OCEANIA", "ASX 200 +0.6% to 9,122 (Reuters)", "", ""),
+    (48, "OCEANIA", "ASIC fines Shaw and Partners (FNN)", "", ""),
 ]
 
 
@@ -300,7 +285,7 @@ PIN_LABELS = ["1 Kyiv", "2 Riyadh", "3 Tianjin", "4 Delhi", "5 Seoul", "6 Tokyo"
 def world_map(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(238, 232, 214), outline=LINE, width=1)
     d.text((x + 8, y + 5), "WHERE IT HAPPENED", font=F(SANSB, 11), fill=INK)
-    mx, my, mw, mh = x + 8, y + 22, w - 16, h - 70
+    mx, my, mw, mh = x + 8, y + 22, w - 16, h - 62
     for poly in LAND:
         pts = [(mx + px * mw / 100, my + py * mh / 52) for px, py in poly]
         d.polygon(pts, fill=(203, 192, 158), outline=(140, 128, 100))
@@ -310,10 +295,10 @@ def world_map(d, x, y, w, h):
         t = str(n)
         f = F(SANSB, 8)
         d.text((cx - d.textlength(t, font=f) / 2, cy - 5), t, font=f, fill=(255, 255, 255))
-    f = F(SANS, 8)
+    f = F(SANS, 8.5)
     for i, lab in enumerate(PIN_LABELS):
         col, row = divmod(i, 5)
-        d.text((x + 8 + col * (w // 3), y + h - 46 + row * 9), lab, font=f, fill=INK)
+        d.text((x + 8 + col * (w // 3), y + h - 43 + row * 8.5), lab, font=f, fill=INK)
 
 
 def status_color(s):
@@ -339,37 +324,37 @@ def card(d, item, x, y, w, h, wide=False):
     d.text((x + 31, y + 11), head, font=hf, fill=accent)
     badge(d, x + w - bw - 6, y + 8, status, status_color(status), size=8)
     if wide:
-        scene(d, sc, x + 8, y + 32, w // 2 - 14, 38, accent)
+        scene(d, sc, x + 8, y + 32, w // 2 - 14, 36, accent)
         badge(d, x + 14, y + 36, bd, INK, size=10)
         cx0 = x + w // 2 + 6
         d.text((cx0, y + 31), "WED TOLL, CONFIRMED THU (BBC)", font=F(SANSB, 9), fill=INK)
         rows = [("Kyiv", 10), ("Kharkiv", 6), ("Zaporiz.", 4), ("Elsewhere", 5)]
         for i, (lab, v) in enumerate(rows):
-            yy = y + 43 + i * 8
+            yy = y + 42 + i * 8
             d.text((cx0, yy), lab, font=F(SANS, 8), fill=INK)
             d.rectangle([cx0 + 56, yy + 1, cx0 + 56 + v * 11, yy + 6], fill=RED)
             d.text((cx0 + 60 + v * 11, yy), str(v), font=F(SANSB, 8), fill=INK)
-        ty = y + 74
+        ty = y + 72
         for line in fit_lines(d, title, F(SANSB, 18), w - 16, 1):
             d.text((x + 8, ty), line, font=F(SANSB, 18), fill=INK)
             ty += 21
         for line in fit_lines(d, body, F(SANS, 11), w - 16, 2):
             d.text((x + 8, ty), line, font=F(SANS, 11), fill=(40, 40, 46))
             ty += 13
-        d.text((x + 8, y + h - 14), "WHY IT MATTERS: third day of daytime strikes; Berlin summoned Russia's envoy Thursday.",
+        d.text((x + 8, y + h - 13), "WHY IT MATTERS: third day of daytime strikes; Berlin summoned Russia's envoy Thursday.",
                font=F(SANSI, 9.5), fill=RED)
     else:
-        scene(d, sc, x + 6, y + 32, w - 12, 28, accent)
+        scene(d, sc, x + 6, y + 32, w - 12, 30, accent)
         badge(d, x + 11, y + 35, bd, INK, size=9)
-        ty = y + 63
-        for line in fit_lines(d, title, F(SANSB, 13.5), w - 12, 2):
-            d.text((x + 6, ty), line, font=F(SANSB, 13.5), fill=INK)
-            ty += 15.5
-        ty = y + 95
-        for line in fit_lines(d, body, F(SANS, 10), w - 12, 2):
-            d.text((x + 6, ty), line, font=F(SANS, 10), fill=(40, 40, 46))
-            ty += 11
-        d.text((x + 6, y + h - 10), source, font=F(SANS, 8.5), fill=GREY)
+        ty = y + 65
+        for line in fit_lines(d, title, F(SANSB, 14), w - 12, 2):
+            d.text((x + 6, ty), line, font=F(SANSB, 14), fill=INK)
+            ty += 16
+        ty = y + 90
+        for line in fit_lines(d, body, F(SANS, 9.8), w - 12, 2):
+            d.text((x + 6, ty), line, font=F(SANS, 9.8), fill=(40, 40, 46))
+            ty += 10.5
+        d.text((x + 6, y + h - 9), source, font=F(SANS, 8.5), fill=GREY)
 
 
 def main():
@@ -390,7 +375,7 @@ def main():
         x = M + i * cw
         if i:
             d.line([x, y + 4, x, y + 38], fill=(200, 200, 205), width=1)
-        d.text((x + 8, y + 3), num, font=F(SANSB, 18), fill=RED)
+        d.text((x + 8, y + 3), num, font=F(SANSB, 19), fill=RED)
         for j, ln in enumerate(lab.split("\n")):
             d.text((x + 8, y + 25 + j * 8), ln, font=F(SANS, 7.8), fill=INK)
     y = 156
@@ -409,31 +394,31 @@ def main():
         x = M + 6 + i * tw
         d.text((x, y + 14), tm, font=F(SANSB, 10.5), fill=(255, 255, 255))
         d.text((x + 36, y + 15), lab, font=F(SANS, 8.2), fill=(230, 230, 235))
-    card(d, MAIN[0], M, 214, 576, 126, wide=True)
-    world_map(d, 598, 214, 412, 126)
-    rows = [(344, MAIN[1:5]), (474, MAIN[5:9]), (604, MAIN[9:13])]
+    card(d, MAIN[0], M, 214, 576, 118, wide=True)
+    world_map(d, 598, 214, 412, 118)
+    rows = [(336, MAIN[1:5]), (458, MAIN[5:9]), (580, MAIN[9:13])]
     cw4 = (W - 2 * M - 18) / 4
     for ry, items in rows:
         for i, item in enumerate(items):
-            card(d, item, M + i * (cw4 + 6), ry, cw4, 126)
-    y = 730
-    d.rectangle([M, y, W - M, y + 19], fill=TEAL)
+            card(d, item, M + i * (cw4 + 6), ry, cw4, 118)
+    y = 702
+    d.rectangle([M, y, W - M, y + 20], fill=TEAL)
     d.text((M + 6, y + 3), "ALSO ON THURSDAY - 35 MORE DATED STORIES, EACH WITH ITS OUTLET",
-           font=F(SANSB, 11.5), fill=(255, 255, 255))
+           font=F(SANSB, 12), fill=(255, 255, 255))
     colw = (W - 2 * M - 16) / 3
-    fa = F(SANS, 8.7)
+    fa = F(SANS, 9.4)
     for i, (n, region, text, source, st) in enumerate(ALSO):
         col, row = divmod(i, 12)
         x = M + col * (colw + 8)
-        yy = y + 22 + row * 16.4
+        yy = y + 24 + row * 18.2
         tag = f" [{st}]" if st else ""
-        line = f"{n}. {text} ({source}){tag}"
+        line = f"{n}. {text}{tag}"
         lines = fit_lines(d, line, fa, colw - 8, 2)
-        d.rectangle([x, yy + 2, x + 4, yy + 11], fill=RCOL[region])
+        d.rectangle([x, yy + 2, x + 4, yy + 12], fill=RCOL[region])
         for j, ln in enumerate(lines):
-            d.text((x + 8, yy + j * 7.8), ln, font=fa, fill=INK)
-    y = 948
-    d.rectangle([M, y, W - M, y + 46], fill=(255, 246, 244), outline=RED, width=2)
+            d.text((x + 8, yy + j * 8.5), ln, font=fa, fill=INK)
+    y = 944
+    d.rectangle([M, y, W - M, y + 48], fill=(255, 246, 244), outline=RED, width=2)
     d.text((M + 8, y + 4), "DATE CHECK - every story above happened or was first reported on Thursday 3 December 2026 (some time zone).",
            font=F(SANSB, 10.5), fill=RED)
     checks = [
@@ -441,11 +426,11 @@ def main():
         "STILL AHEAD, NOT THURSDAY NEWS: Hasan execution Sat + court ruling - RBI decision Fri - SpaceX booster Fri - Gambia election Sat - Kyiv mourning Fri - Lutnick Dec 17.",
         "HOUR NOTED: Riyadh 01:59 Thu local - Obolon Thu morning Kyiv time - Delhi vote 16:05 IST Thu - Clipper 20:14 UTC Thu - Christchurch Thu NZ time.",
     ]
-    yy = y + 17
+    yy = y + 18
     for c in checks:
-        for ln in fit_lines(d, c, F(SANS, 8.6), W - 2 * M - 16, 2):
-            d.text((M + 8, yy), ln, font=F(SANS, 8.6), fill=INK)
-            yy += 9
+        for ln in fit_lines(d, c, F(SANS, 8.8), W - 2 * M - 16, 2):
+            d.text((M + 8, yy), ln, font=F(SANS, 8.8), fill=INK)
+            yy += 9.5
     y = 996
     d.rectangle([M, y, W - M, y + 25], fill=INK)
     d.text((M + 8, y + 3), "HOW SURE:  OFFICIAL = authority's own record  -  CONFIRMED = 2+ outlets  -  REPORTED = named outlet  -  CLAIM = one side, unverified",

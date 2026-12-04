@@ -1,4 +1,4 @@
-// news-image-20261203 entry program (v5, completed-day refresh).
+// news-image-20261203 entry program (v6, readability pass).
 // The judged picture is entry.png next to this file: 1024x1024, under the
 // 1 MiB cap, drawn deterministically by tools/make_image.py. This program
 // copies those exact bytes to the output folder (/output in the grader,
