@@ -1,18 +1,18 @@
-// Entry program for the make.fun news-image-20261203 bounty.
-// The judged artifact is entry.png beside this file (1024x1024, <=1 MiB,
-// drawn deterministically by tools/make_image.py). The program copies it to
-// the output directory: /output in the grader, or MAKEFUN_OUTPUT_DIR locally.
-// It runs with no network and produces identical bytes on every run.
+// news-image-20261203 entry program (v5, completed-day refresh).
+// The judged picture is entry.png next to this file: 1024x1024, under the
+// 1 MiB cap, drawn deterministically by tools/make_image.py. This program
+// copies those exact bytes to the output folder (/output in the grader,
+// MAKEFUN_OUTPUT_DIR when run locally). No network, same bytes every run.
 
 import { copyFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const here = new URL('./entry.png', import.meta.url);
+const picture = new URL('./entry.png', import.meta.url);
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-copyFileSync(here, join(outDir, 'entry.png'));
+copyFileSync(picture, join(outDir, 'entry.png'));
 
-const size = statSync(here).size;
-if (size > 1048576) {
-  console.error(`picture cap: entry.png is ${size} bytes, over the 1048576-byte limit`);
+const bytes = statSync(picture).size;
+if (bytes > 1048576) {
+  console.error(`entry.png is ${bytes} bytes, over the 1048576-byte cap`);
 }
